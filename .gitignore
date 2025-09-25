@@ -1,0 +1,11 @@
+# VSCode folder
+.vscode/
+
+# Competitive Programming Helper extension folder
+.cph/
+**/.cph/
+
+# Binary files
+*.exe
+*.out
+**/*.bin

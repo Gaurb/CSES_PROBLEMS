@@ -11,40 +11,20 @@ typedef long long ll;
 #define vpii vector<pii>
 
 void solve() {
-    int n;
+    int n,a;
     cin>>n;
     vi arr(n);
-    int maxi=0;
-    set<int>mp;
-    int l = 0;
+    int maxi=0,left = 0;
+    map<int,int>mp;
+
     for(int i=0;i<n;i++){
-        int x;
-        cin>>x;
-        arr[i] = x;
-        if(mp.find(x)!=mp.end()){
-            l = i;
-            mp.clear();
-        }
-        maxi = max(maxi,i-l+1);
-        mp.insert(x);
+        cin>>a; 
+
+        if(mp.find(a)!=mp.end() and mp[a]>= left) left = mp[a]+1;
+
+        maxi = max(maxi,i-left+1);
+        mp[a] = i;
     }
-
-    // maxi = max(maxi, n-l);
-
-    mp.clear();
-
-    int r= n-1;
-
-    for(int i=n-1;i>=0;i--){
-        if(mp.find(arr[i])!=mp.end()){
-            r = i;
-            mp.clear();
-        }
-        maxi= max(maxi,r-i+1);
-        mp.insert(arr[i]);
-    }
-
-    // maxi= max(maxi,r);
 
     cout<<maxi<<endl;
 }
